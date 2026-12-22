@@ -1,0 +1,700 @@
+<!doctype html>
+
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#102238" />
+    <meta name="description" content="سُرعة — حاسبة مدة المشاهدة بعد تغيير سرعة التشغيل، مع وضع السرعة المطلوبة وتجميع قوائم الفيديو." />
+    <title>سُرعة — حاسبة وقت المشاهدة</title>
+    <!-- ملف مستقل: watch_time_pro.html -->
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="سُرعة، العودة إلى البداية">
+          <span class="brand-mark" aria-hidden="true"><i></i></span>
+          <span class="brand-name">سُرعة</span>
+        </a>
+        <nav class="topnav" aria-label="التنقل الرئيسي">
+          <a href="#calculator">الحاسبة</a>
+          <a href="#guide">كيف تعمل؟</a>
+          <a href="#tips">نصائح</a>
+        </nav>
+        <div class="header-actions">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="تفعيل الوضع الداكن" title="تفعيل الوضع الداكن"><span id="themeIcon" aria-hidden="true">☾</span><span class="theme-label">الوضع الداكن</span></button>
+          <div class="privacy-pill"><span></span> يعمل محلياً 100%</div>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> أداة صغيرة لوقت أكبر</p>
+            <h1 id="hero-title">حوّل وقت المشاهدة<br /><em>إلى خطة واضحة.</em></h1>
+            <p class="hero-lede">احسب مدة أي فيديو أو محاضرة أو حلقة بودكاست بعد تغيير السرعة — واعرف بالضبط متى ستنتهي وكم دقيقة ستوفّر.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#calculator">احسب وقتك الآن <span aria-hidden="true">↘</span></a>
+              <span class="hero-note">بلا تسجيل · بلا رفع بيانات</span>
+            </div>
+          </div>
+          <div class="hero-aside" aria-label="معلومة مختصرة">
+            <div class="aside-index">01 <span></span> 03</div>
+            <div class="aside-quote">«الوقت الذي<br /><strong>تستعيده</strong><br />هو خطتك الجديدة.»</div>
+            <div class="aside-foot"><span class="mini-dot"></span> مصمم للدراسة والاستماع</div>
+          </div>
+        </section>
+
+        <section class="calculator-layout" id="calculator" aria-labelledby="calculator-title">
+          <div class="calculator-main">
+            <div class="section-kicker"><span>01</span> احسب مدتك</div>
+            <div class="panel-heading">
+              <div>
+                <h2 id="calculator-title">كم سيأخذ منك؟</h2>
+                <p>اختر ما تريد حسابه، وستظهر النتيجة فوراً.</p>
+              </div>
+              <button class="icon-button" id="resetBtn" type="button" title="استعادة القيم الافتراضية" aria-label="استعادة القيم الافتراضية">↺</button>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="أنواع الحساب">
+              <button class="tab is-active" role="tab" aria-selected="true" aria-controls="watchTab" data-tab="watch">وقت المشاهدة</button>
+              <button class="tab" role="tab" aria-selected="false" aria-controls="reverseTab" data-tab="reverse">السرعة المطلوبة</button>
+              <button class="tab" role="tab" aria-selected="false" aria-controls="playlistTab" data-tab="playlist">قائمة مقاطع</button>
+            </div>
+
+            <div class="tab-panel is-active" id="watchTab" role="tabpanel">
+              <div class="input-section-title"><span class="number-badge">1</span><div><strong>المدة الأصلية</strong><small>وقت الفيديو قبل تغيير السرعة</small></div></div>
+              <div class="duration-inputs" dir="ltr">
+                <label><input id="hours" type="number" min="0" max="999" value="1" inputmode="numeric" /><span>ساعة</span></label>
+                <b>:</b>
+                <label><input id="minutes" type="number" min="0" max="59" value="30" inputmode="numeric" /><span>دقيقة</span></label>
+                <b>:</b>
+                <label><input id="seconds" type="number" min="0" max="59" value="0" inputmode="numeric" /><span>ثانية</span></label>
+              </div>
+              <div class="duration-presets" aria-label="مدد سريعة">
+                <button type="button" data-duration="900">15 دقيقة</button>
+                <button type="button" data-duration="1800">30 دقيقة</button>
+                <button type="button" data-duration="3600">ساعة</button>
+                <button type="button" data-duration="5400">ساعة ونصف</button>
+                <button type="button" data-duration="7200">ساعتان</button>
+              </div>
+
+              <div class="field-divider"></div>
+              <div class="input-section-title"><span class="number-badge">2</span><div><strong>سرعة التشغيل</strong><small>كم مرة أسرع من السرعة العادية؟</small></div></div>
+              <div class="speed-picker">
+                <div class="speed-chips" role="group" aria-label="سرعات شائعة">
+                  <button type="button" data-speed="0.75">0.75x</button>
+                  <button type="button" data-speed="1">1x</button>
+                  <button type="button" data-speed="1.25">1.25x</button>
+                  <button type="button" data-speed="1.5" class="is-selected">1.5x</button>
+                  <button type="button" data-speed="1.75">1.75x</button>
+                  <button type="button" data-speed="2">2x</button>
+                  <button type="button" data-speed="2.5">2.5x</button>
+                  <button type="button" data-speed="3">3x</button>
+                </div>
+                <label class="custom-speed"><span>مخصّصة</span><input id="customSpeed" type="number" min="0.25" max="4" step="0.05" value="1.5" inputmode="decimal" /><b>x</b></label>
+              </div>
+
+              <details class="advanced-details">
+                <summary><span>خيارات إضافية</span><span class="summary-hint">شاهدت جزءاً؟ لديك وقت بدء؟ <b>+</b></span></summary>
+                <div class="advanced-grid">
+                  <label class="form-field"><span>الوقت المشاهَد مسبقاً</span><small>ساعة : دقيقة : ثانية</small><input id="watched" type="text" placeholder="00:00:00" value="00:00:00" dir="ltr" /></label>
+                  <label class="form-field"><span>وقت بدء المشاهدة</span><small>اتركه فارغاً للبدء الآن</small><input id="startTime" type="time" dir="ltr" /></label>
+                </div>
+              </details>
+
+              <div class="results-card" aria-live="polite">
+                <div class="results-topline"><span>النتيجة الآن</span><span class="live-status"><i></i> تحديث فوري</span></div>
+                <div class="primary-result"><span class="result-label">ستحتاج إلى</span><strong id="watchResult">1 س 00 د 00 ث</strong><span class="result-context" id="resultContext">بدلاً من 1 س 30 د</span></div>
+                <div class="metrics-grid">
+                  <div class="metric"><span>الوقت الموفّر</span><strong id="savedResult">30 د 00 ث</strong></div>
+                  <div class="metric"><span>نسبة الاختصار</span><strong id="percentResult">33.3%</strong></div>
+                  <div class="metric"><span>موعد الانتهاء</span><strong id="endResult">--:--</strong></div>
+                </div>
+                <div class="progress-track"><span id="progressFill" style="width: 66.7%"></span></div>
+                <div class="result-footer"><span id="endContext">من أصل 1 س 30 د 00 ث</span><button class="copy-button" id="copyWatch" type="button">نسخ النتيجة <span>⌘ C</span></button></div>
+              </div>
+              <div class="smart-note"><span class="note-icon">◒</span><p><strong>ملاحظة للاستيعاب:</strong> السرعات فوق 2.5x قد تقلل الفهم. للمذاكرة، جرّب 1.25x إلى 2x مع وقفات قصيرة لتدوين الملاحظات.</p></div>
+            </div>
+
+            <div class="tab-panel" id="reverseTab" role="tabpanel" hidden>
+              <div class="reverse-intro"><span class="round-icon">↗</span><div><strong>اعكس المعادلة</strong><p>أدخل مدة الفيديو والوقت المتاح لديك، وسنخبرك بالسرعة الدقيقة التي تنهيه بها.</p></div></div>
+              <div class="reverse-fields">
+                <label class="large-field"><span>المدة الأصلية</span><input id="reverseOriginal" type="text" value="01:30:00" dir="ltr" placeholder="ساعة : دقيقة : ثانية" /><small>مثال: 01:30:00</small></label>
+                <div class="field-arrow">←</div>
+                <label class="large-field"><span>الوقت المتاح</span><input id="reverseAvailable" type="text" value="01:00:00" dir="ltr" placeholder="ساعة : دقيقة : ثانية" /><small>مثال: 01:00:00</small></label>
+              </div>
+              <div class="reverse-result"><div><span>السرعة المطلوبة</span><strong id="reverseSpeed">1.50x</strong></div><p id="reverseMessage">تنهي الفيديو في الوقت تماماً، مع مساحة صغيرة للتنفس.</p><div class="safe-speed">السرعة الآمنة الأقرب <b id="safeSpeed">1.50x</b></div></div>
+              <button class="copy-button copy-wide" id="copyReverse" type="button">نسخ خطة السرعة <span>⌘ C</span></button>
+            </div>
+
+            <div class="tab-panel" id="playlistTab" role="tabpanel" hidden>
+              <div class="playlist-head"><div><strong>اجمع مدد مقاطعك</strong><p>ضع مدة كل فيديو في سطر مستقل. الصيغ المدعومة: <code>mm:ss</code>، <code>hh:mm:ss</code>، <code>45د</code>.</p></div><button class="text-button" id="loadSample" type="button">تحميل مثال</button></div>
+              <textarea id="playlistInput" rows="7" placeholder="مثال:\n42:18\n1:05:30\n45د\n28:12" dir="ltr"></textarea>
+              <div class="playlist-controls"><label class="custom-speed playlist-speed"><span>السرعة</span><input id="playlistSpeed" type="number" min="0.25" max="4" step="0.05" value="1.5" inputmode="decimal" /><b>x</b></label><span class="list-hint">يتم الحساب مع كل تعديل</span></div>
+              <div class="playlist-results" aria-live="polite">
+                <div><span>المجموع الأصلي</span><strong id="playlistOriginal">0 د</strong><small id="playlistCount">0 مقطع</small></div>
+                <div><span>بالسرعة المختارة</span><strong id="playlistCalculated">0 د</strong><small>وقت المشاهدة الفعلي</small></div>
+                <div><span>الوقت الموفّر</span><strong id="playlistSaved">0 د</strong><small>استثمره في شيء مهم</small></div>
+              </div>
+              <button class="copy-button copy-wide" id="copyPlaylist" type="button">نسخ ملخص القائمة <span>⌘ C</span></button>
+            </div>
+          </div>
+
+          <aside class="calculator-rail">
+            <div class="rail-card rail-dark">
+              <div class="rail-number">02</div>
+              <div class="rail-icon">◴</div>
+              <h3>كل ثانية محسوبة.</h3>
+              <p>لا مزيد من الحساب الذهني. سُرعة تحوّل المدة الخام إلى قرار بسيط يمكنك البناء عليه.</p>
+              <div class="rail-rule"></div>
+              <div class="rail-stat"><strong>0.25x — 4x</strong><span>نطاق السرعة</span></div>
+            </div>
+            <div class="rail-card rail-light">
+              <div class="rail-number">03</div>
+              <span class="rail-label">فكرة اليوم</span>
+              <p>إذا كانت محاضرتك ساعتين، فإن 1.5x تعيد لك <strong>40 دقيقة</strong> — جلسة مذاكرة كاملة.</p>
+              <div class="rail-signature">خطّط بذكاء <span>↗</span></div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="guide-section" id="guide" aria-labelledby="guide-title">
+          <div class="section-kicker"><span>دليل سريع</span></div>
+          <div class="guide-heading"><h2 id="guide-title">ثلاث خطوات،<br /><em>وقت أوضح.</em></h2><p>صمّمنا سُرعة لتأخذك من «كم بقي؟» إلى خطة قابلة للتنفيذ في أقل من دقيقة.</p></div>
+          <div class="steps">
+            <article class="step"><div class="step-top"><span>01</span><i>↘</i></div><h3>أدخل المدة</h3><p>اكتب الساعات والدقائق والثواني، أو اختر مدة جاهزة بنقرة واحدة.</p></article>
+            <article class="step"><div class="step-top"><span>02</span><i>◒</i></div><h3>اختر السرعة</h3><p>ابدأ من 1.25x أو 1.5x، أو استخدم السرعة المخصّصة التي تناسبك.</p></article>
+            <article class="step"><div class="step-top"><span>03</span><i>⌁</i></div><h3>تحرّك بثقة</h3><p>اعرف موعد الانتهاء، انسخ خطتك، واستثمر الدقائق التي استعدتها.</p></article>
+          </div>
+        </section>
+
+        <section class="tips-section" id="tips" aria-labelledby="tips-title">
+          <div class="tips-copy"><p class="eyebrow"><span class="eyebrow-line"></span> إشارة صغيرة</p><h2 id="tips-title">السرعة ليست سباقاً.</h2><p>الهدف أن تفهم أكثر في وقت أقل. للمواد الجديدة، 1.25x إلى 1.75x نقطة بداية ممتازة. ارفع السرعة فقط عندما تشعر أن تركيزك ما زال معك.</p></div>
+          <div class="speed-guide" aria-label="دليل السرعات"><div><b>1x</b><span>عادي</span></div><div class="recommended"><b>1.25–1.75x</b><span>موصى به</span></div><div><b>2x</b><span>مراجعة</span></div><div class="warning"><b>2.5x+</b><span>خفّف قليلاً</span></div></div>
+        </section>
+      </main>
+
+      <footer class="footer"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i></span><span class="brand-name">سُرعة</span></a><span>أداة مجانية للحساب، لا تحفظ أي شيء.</span><span>صُنع للوقت الذي يهمك © 2026</span></footer>
+    </div>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+:root {
+  --ink: #102238;
+  --ink-soft: #29415a;
+  --muted: #778393;
+  --muted-dark: #9eabb8;
+  --paper: #f4f1ea;
+  --paper-deep: #ebe7de;
+  --white: #fffdf9;
+  --line: #dedbd3;
+  --coral: #ff684d;
+  --coral-soft: #ffe4dd;
+  --mint: #bde8d5;
+  --yellow: #f6ce77;
+  --shadow: 0 24px 65px rgba(16, 34, 56, .1);
+}
+
+html[data-theme="dark"] {
+  --ink: #edf3f5;
+  --ink-soft: #bfd0dc;
+  --muted: #97aaba;
+  --muted-dark: #9eafbd;
+  --paper: #0b1726;
+  --paper-deep: #14283d;
+  --line: #2d4358;
+  --coral-soft: #422922;
+  --shadow: 0 24px 65px rgba(0, 0, 0, .28);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; font-size: 16px; transition: background .25s ease, color .25s ease; }
+button, input, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+button { border: 0; cursor: pointer; }
+::selection { color: var(--ink); background: var(--yellow); }
+
+.site-shell { max-width: 1480px; margin: 0 auto; padding: 0 54px; overflow: hidden; }
+.topbar { height: 92px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.05em; }
+.brand-name { font-size: 25px; }
+.brand-mark { width: 25px; height: 25px; display: inline-block; position: relative; background: var(--coral); transform: rotate(45deg); border-radius: 5px; overflow: hidden; }
+.brand-mark::after { content: ''; position: absolute; width: 30px; height: 5px; background: var(--ink); left: -5px; top: 10px; transform: rotate(-45deg); }
+.brand-mark i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--white); top: 4px; right: 4px; z-index: 1; }
+.topnav { display: flex; gap: 34px; margin-right: 8%; color: var(--muted); font-size: 14px; }
+.topnav a { transition: color .2s; }
+.topnav a:hover { color: var(--coral); }
+.header-actions { display: flex; align-items: center; gap: 17px; }
+.theme-toggle { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 7px 11px; font-size: 11px; transition: color .2s, border .2s, background .2s; }
+.theme-toggle:hover { color: var(--coral); border-color: var(--coral); background: var(--coral-soft); }
+.theme-toggle span:first-child { font-size: 16px; line-height: 1; }
+.privacy-pill { color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 8px; }
+.privacy-pill span, .live-status i { width: 7px; height: 7px; background: #57b989; display: inline-block; border-radius: 50%; box-shadow: 0 0 0 4px rgba(87,185,137,.15); }
+
+.hero { padding: 86px 4.5% 100px; display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 14%; align-items: end; }
+.eyebrow { color: var(--coral); font-size: 12px; letter-spacing: .03em; margin: 0 0 20px; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.eyebrow-line { display: inline-block; width: 26px; height: 2px; background: var(--coral); }
+h1, h2, h3, p { margin-top: 0; }
+h1 { font-size: clamp(47px, 6vw, 88px); line-height: 1.08; letter-spacing: -.075em; margin-bottom: 27px; font-weight: 700; }
+h1 em, h2 em { font-style: normal; color: var(--coral); }
+.hero-lede { max-width: 550px; color: var(--muted); line-height: 1.9; font-size: 17px; margin-bottom: 32px; }
+.hero-actions { display: flex; align-items: center; gap: 20px; }
+.button { border-radius: 8px; display: inline-flex; gap: 18px; align-items: center; padding: 15px 22px; font-weight: 600; font-size: 14px; transition: transform .2s, box-shadow .2s, background .2s; }
+.button-primary { color: var(--white); background: var(--coral); box-shadow: 0 10px 22px rgba(255,104,77,.18); }
+.button-primary:hover { transform: translateY(-2px); box-shadow: 0 13px 28px rgba(255,104,77,.3); }
+.button-primary span { font-size: 21px; line-height: 0; }
+.hero-note { color: var(--muted); font-size: 12px; }
+.hero-aside { border-right: 1px solid var(--line); padding-right: 26px; padding-bottom: 8px; }
+.aside-index { display: flex; justify-content: space-between; align-items: center; color: var(--coral); font-size: 12px; letter-spacing: .1em; margin-bottom: 38px; direction: ltr; }
+.aside-index span { display: block; height: 1px; flex: 1; background: var(--coral); opacity: .5; margin: 0 9px; }
+.aside-quote { font-size: 19px; line-height: 1.55; margin-bottom: 42px; }
+.aside-quote strong { font-size: 30px; color: var(--coral); }
+.aside-foot { color: var(--muted); font-size: 11px; display: flex; align-items: center; gap: 8px; }
+.mini-dot { display: inline-block; width: 9px; height: 9px; background: var(--yellow); border-radius: 50%; }
+
+.calculator-layout { display: grid; grid-template-columns: minmax(0, 1fr) 285px; gap: 30px; align-items: start; padding-bottom: 135px; }
+.calculator-main { background: var(--white); border: 1px solid #e5e0d7; box-shadow: var(--shadow); border-radius: 13px; padding: 38px 42px 42px; min-width: 0; }
+.section-kicker { font-size: 11px; color: var(--coral); font-weight: 600; letter-spacing: .05em; margin-bottom: 20px; text-transform: uppercase; }
+.section-kicker span { display: inline-block; color: var(--muted); margin-left: 12px; }
+.panel-heading { display: flex; justify-content: space-between; align-items: start; margin-bottom: 28px; }
+.panel-heading h2 { font-size: 30px; letter-spacing: -.05em; margin-bottom: 6px; }
+.panel-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+.icon-button { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--muted); font-size: 21px; transition: transform .2s, color .2s, border .2s; }
+.icon-button:hover { color: var(--coral); border-color: var(--coral); transform: rotate(-90deg); }
+.tabs { display: flex; border-bottom: 1px solid var(--line); gap: 29px; margin-bottom: 33px; overflow-x: auto; }
+.tab { white-space: nowrap; color: var(--muted); background: transparent; font-size: 14px; padding: 0 1px 14px; position: relative; }
+.tab::after { content: ''; height: 2px; background: var(--coral); position: absolute; bottom: -1px; left: 0; right: 0; transform: scaleX(0); transition: transform .2s; }
+.tab:hover, .tab.is-active { color: var(--ink); font-weight: 600; }
+.tab.is-active::after { transform: scaleX(1); }
+.tab-panel[hidden] { display: none; }
+.input-section-title { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+.number-badge { color: var(--coral); background: var(--coral-soft); width: 25px; height: 25px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px; font-weight: 700; }
+.input-section-title strong { display: block; font-size: 15px; }
+.input-section-title small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+.duration-inputs { display: grid; grid-template-columns: 1fr 20px 1fr 20px 1fr; align-items: center; max-width: 460px; gap: 6px; direction: ltr; }
+.duration-inputs b { color: var(--muted); font-weight: 400; padding-bottom: 23px; }
+.duration-inputs label { text-align: center; }
+.duration-inputs input { display: block; width: 100%; height: 62px; border: 1px solid var(--line); border-radius: 7px; color: var(--ink); font-size: 25px; font-weight: 600; text-align: center; background: #fbfaf7; outline: 0; transition: border .2s, box-shadow .2s, background .2s; }
+.duration-inputs input:focus, .custom-speed input:focus, .form-field input:focus, .large-field input:focus, textarea:focus { border-color: var(--coral); box-shadow: 0 0 0 4px var(--coral-soft); background: var(--white); }
+.duration-inputs span { display: block; color: var(--muted); font-size: 11px; margin-top: 7px; }
+.duration-presets { display: flex; gap: 8px; margin-top: 17px; flex-wrap: wrap; }
+.duration-presets button { background: var(--paper); color: var(--muted); font-size: 11px; border-radius: 4px; padding: 7px 11px; transition: background .2s, color .2s; }
+.duration-presets button:hover { background: var(--coral-soft); color: var(--coral); }
+.field-divider { height: 1px; background: var(--line); margin: 33px 0 28px; }
+.speed-picker { display: flex; gap: 20px; align-items: center; }
+.speed-chips { display: flex; gap: 7px; flex-wrap: wrap; }
+.speed-chips button { color: var(--muted); background: var(--paper); border-radius: 5px; min-width: 53px; padding: 8px 7px; font-size: 12px; transition: background .2s, color .2s, transform .2s; }
+.speed-chips button:hover { color: var(--coral); background: var(--coral-soft); }
+.speed-chips button.is-selected { background: var(--ink); color: var(--white); box-shadow: 0 4px 10px rgba(16,34,56,.13); }
+.custom-speed { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 5px; height: 35px; overflow: hidden; flex-shrink: 0; }
+.custom-speed span { color: var(--muted); font-size: 11px; padding: 0 9px; background: var(--paper); height: 100%; display: flex; align-items: center; }
+.custom-speed input { border: 0; border-right: 1px solid var(--line); outline: 0; width: 47px; height: 100%; color: var(--ink); text-align: center; background: transparent; font-size: 12px; }
+.custom-speed b { font-size: 11px; font-weight: 500; color: var(--muted); padding: 0 8px; }
+.advanced-details { margin-top: 29px; border-top: 1px dashed var(--line); padding-top: 16px; }
+.advanced-details summary { cursor: pointer; display: flex; justify-content: space-between; list-style: none; font-size: 12px; color: var(--ink-soft); }
+.advanced-details summary::-webkit-details-marker { display: none; }
+.summary-hint { color: var(--muted); font-size: 11px; }
+.summary-hint b { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: var(--paper); margin-right: 5px; font-size: 15px; font-weight: 400; }
+.advanced-details[open] .summary-hint b { transform: rotate(45deg); }
+.advanced-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+.form-field, .large-field { display: flex; flex-direction: column; gap: 5px; }
+.form-field > span, .large-field > span { color: var(--ink-soft); font-size: 12px; }
+.form-field small, .large-field small { color: var(--muted); font-size: 10px; }
+.form-field input, .large-field input { height: 39px; border: 1px solid var(--line); outline: 0; border-radius: 5px; padding: 0 12px; color: var(--ink); background: #fbfaf7; transition: border .2s, box-shadow .2s; }
+.results-card { background: var(--ink); color: var(--white); border-radius: 8px; margin-top: 31px; padding: 23px 25px 18px; position: relative; overflow: hidden; }
+.results-card::before { content: ''; width: 220px; height: 220px; border: 1px solid rgba(255,255,255,.08); border-radius: 50%; position: absolute; left: -90px; top: -120px; }
+.results-topline, .result-footer { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+.results-topline { color: var(--muted-dark); font-size: 11px; }
+.live-status { display: flex; align-items: center; gap: 8px; font-size: 10px; color: #9fd7b9; }
+.primary-result { padding: 23px 0 22px; border-bottom: 1px solid rgba(255,255,255,.12); position: relative; z-index: 1; }
+.result-label { display: block; color: var(--muted-dark); font-size: 12px; margin-bottom: 5px; }
+.primary-result strong { font-size: clamp(29px, 4vw, 44px); line-height: 1.05; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.result-context { color: var(--muted-dark); font-size: 11px; margin-right: 11px; }
+.metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); padding: 18px 0 15px; position: relative; z-index: 1; }
+.metric { border-left: 1px solid rgba(255,255,255,.13); padding: 0 17px; }
+.metric:first-child { padding-right: 0; border-left: 0; }
+.metric span { color: var(--muted-dark); display: block; font-size: 10px; margin-bottom: 7px; }
+.metric strong { font-size: 16px; color: var(--white); font-variant-numeric: tabular-nums; }
+.metric:first-child strong { color: var(--mint); }
+.progress-track { height: 4px; border-radius: 4px; background: rgba(255,255,255,.12); position: relative; z-index: 1; }
+.progress-track span { display: block; height: 100%; border-radius: inherit; background: var(--coral); transition: width .25s ease-out; }
+.result-footer { padding-top: 15px; color: var(--muted-dark); font-size: 10px; }
+.copy-button { background: transparent; color: var(--white); font-size: 11px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.35); transition: color .2s, border .2s; }
+.copy-button:hover { color: var(--coral); border-color: var(--coral); }
+.copy-button span { color: var(--muted-dark); font-size: 9px; margin-right: 6px; }
+.smart-note { margin-top: 13px; display: flex; gap: 9px; align-items: start; color: var(--muted); }
+.note-icon { color: var(--coral); font-size: 18px; line-height: 1; }
+.smart-note p { margin: 0; font-size: 10px; line-height: 1.8; }
+.smart-note strong { color: var(--ink-soft); font-weight: 600; }
+
+.reverse-intro { background: var(--paper); border-radius: 7px; padding: 19px; display: flex; align-items: start; gap: 13px; margin-bottom: 27px; }
+.round-icon { display: grid; place-items: center; flex: 0 0 31px; width: 31px; height: 31px; color: var(--coral); border-radius: 50%; background: var(--coral-soft); font-size: 19px; }
+.reverse-intro strong { font-size: 14px; }
+.reverse-intro p { margin: 3px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.reverse-fields { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); align-items: center; gap: 16px; width: 100%; min-width: 0; }
+.reverse-fields > *, .large-field { min-width: 0; }
+.large-field input { width: 100%; min-width: 0; height: 61px; font-size: 21px; font-weight: 600; margin-top: 4px; }
+.field-arrow { color: var(--coral); text-align: center; font-size: 22px; }
+.reverse-result { margin-top: 25px; background: var(--ink); color: var(--white); border-radius: 8px; padding: 25px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.reverse-result span, .reverse-result p, .safe-speed { color: var(--muted-dark); font-size: 11px; }
+.reverse-result strong { display: block; font-size: 38px; color: var(--coral); letter-spacing: -.06em; direction: ltr; }
+.reverse-result p { max-width: 180px; line-height: 1.7; margin: 0; }
+.safe-speed { border-right: 1px solid rgba(255,255,255,.14); padding-right: 20px; white-space: nowrap; }
+.safe-speed b { display: block; font-size: 15px; color: var(--white); margin-top: 4px; direction: ltr; }
+.copy-wide { display: block; color: var(--ink); border-color: var(--line); margin-top: 19px; }
+.copy-wide:hover { color: var(--coral); border-color: var(--coral); }
+.playlist-head { display: flex; justify-content: space-between; align-items: start; gap: 20px; margin-bottom: 18px; }
+.playlist-head strong { font-size: 15px; }
+.playlist-head p { color: var(--muted); font-size: 11px; margin: 5px 0 0; line-height: 1.6; }
+code { color: var(--coral); background: var(--coral-soft); padding: 1px 4px; border-radius: 3px; }
+.text-button { color: var(--coral); background: transparent; white-space: nowrap; border-bottom: 1px solid var(--coral); font-size: 11px; padding: 2px 0; }
+textarea { display: block; resize: vertical; min-height: 155px; width: 100%; border: 1px solid var(--line); border-radius: 6px; background: #fbfaf7; padding: 14px; color: var(--ink); outline: 0; font-size: 13px; line-height: 1.8; transition: border .2s, box-shadow .2s; }
+.playlist-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; }
+.playlist-speed { margin-right: 0; }
+.list-hint { color: var(--muted); font-size: 10px; }
+.playlist-results { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--paper); border-radius: 8px; margin-top: 22px; padding: 20px 0; }
+.playlist-results > div { padding: 0 20px; border-left: 1px solid var(--line); }
+.playlist-results > div:first-child { border: 0; }
+.playlist-results span, .playlist-results small { display: block; color: var(--muted); font-size: 10px; }
+.playlist-results strong { display: block; margin: 6px 0; font-size: 24px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.playlist-results > div:nth-child(3) strong { color: var(--coral); }
+
+.calculator-rail { display: flex; flex-direction: column; gap: 25px; }
+.rail-card { border-radius: 10px; padding: 29px 27px; position: relative; overflow: hidden; }
+.rail-dark { background: var(--ink); color: var(--white); min-height: 365px; }
+.rail-light { background: var(--yellow); color: var(--ink); min-height: 230px; }
+.rail-number { position: absolute; top: 22px; left: 24px; font-size: 10px; opacity: .45; letter-spacing: .1em; direction: ltr; }
+.rail-icon { color: var(--coral); font-size: 58px; line-height: 1; margin-top: 29px; margin-bottom: 22px; }
+.rail-card h3 { font-size: 24px; letter-spacing: -.06em; margin-bottom: 11px; }
+.rail-card p { color: var(--muted-dark); font-size: 12px; line-height: 1.8; max-width: 190px; }
+.rail-rule { height: 1px; background: rgba(255,255,255,.16); margin: 46px 0 17px; }
+.rail-stat { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted-dark); }
+.rail-stat strong { color: var(--white); direction: ltr; }
+.rail-label { display: inline-block; font-size: 10px; color: var(--coral); border-bottom: 1px solid var(--coral); padding-bottom: 3px; margin-top: 7px; }
+.rail-light p { color: var(--ink-soft); margin-top: 40px; font-size: 14px; line-height: 1.8; }
+.rail-light p strong { font-size: 23px; }
+.rail-signature { position: absolute; bottom: 23px; left: 25px; font-weight: 600; font-size: 12px; }
+.rail-signature span { color: var(--coral); font-size: 18px; margin-right: 5px; }
+
+.guide-section { border-top: 1px solid var(--line); padding: 75px 4.5% 112px; display: grid; grid-template-columns: .75fr 1.25fr; column-gap: 8%; }
+.guide-section .section-kicker { grid-column: 1 / -1; }
+.guide-heading h2 { font-size: 48px; line-height: 1.12; letter-spacing: -.07em; }
+.guide-heading p { color: var(--muted); font-size: 14px; line-height: 1.9; max-width: 280px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 23px; padding-top: 7px; }
+.step { border-top: 2px solid var(--ink); padding-top: 14px; }
+.step-top { display: flex; justify-content: space-between; align-items: center; color: var(--coral); font-size: 11px; }
+.step-top i { font-size: 22px; font-style: normal; }
+.step h3 { font-size: 18px; margin: 34px 0 9px; letter-spacing: -.04em; }
+.step p { color: var(--muted); font-size: 12px; line-height: 1.8; }
+.tips-section { background: var(--ink); color: var(--white); margin: 0 calc(-1 * 54px); padding: 72px max(54px, calc((100% - 1040px) / 2)); display: grid; grid-template-columns: 1fr 1.15fr; gap: 11%; align-items: center; }
+.tips-copy .eyebrow { color: var(--yellow); }
+.tips-copy .eyebrow-line { background: var(--yellow); }
+.tips-copy h2 { font-size: 42px; letter-spacing: -.07em; margin-bottom: 17px; }
+.tips-copy > p:last-child { color: var(--muted-dark); font-size: 13px; line-height: 2; max-width: 370px; margin: 0; }
+.speed-guide { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255,255,255,.17); border-bottom: 1px solid rgba(255,255,255,.17); }
+.speed-guide > div { padding: 19px 10px 21px; border-left: 1px solid rgba(255,255,255,.17); }
+.speed-guide > div:first-child { border: 0; }
+.speed-guide b { display: block; font-size: 18px; letter-spacing: -.04em; direction: ltr; }
+.speed-guide span { color: var(--muted-dark); font-size: 10px; display: block; margin-top: 8px; }
+.speed-guide .recommended b { color: var(--mint); }
+.speed-guide .warning b { color: var(--coral); }
+.footer { min-height: 95px; display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 10px; gap: 20px; }
+.footer .brand-name { color: var(--ink); font-size: 18px; }
+.footer .brand-mark { width: 19px; height: 19px; border-radius: 4px; }
+.footer .brand-mark::after { width: 23px; height: 4px; top: 8px; left: -4px; }
+.footer .brand-mark i { width: 5px; height: 5px; top: 3px; right: 3px; }
+
+html[data-theme="dark"] .calculator-main { background: #15283b; border-color: var(--line); }
+html[data-theme="dark"] .brand-mark::after { background: #102238; }
+html[data-theme="dark"] .brand-mark i { background: #fffdf9; }
+html[data-theme="dark"] .duration-inputs input,
+html[data-theme="dark"] .form-field input,
+html[data-theme="dark"] .large-field input,
+html[data-theme="dark"] textarea { background: #102238; border-color: var(--line); }
+html[data-theme="dark"] .duration-inputs input:focus,
+html[data-theme="dark"] .custom-speed input:focus,
+html[data-theme="dark"] .form-field input:focus,
+html[data-theme="dark"] .large-field input:focus,
+html[data-theme="dark"] textarea:focus { background: #15283b; }
+html[data-theme="dark"] .results-card,
+html[data-theme="dark"] .reverse-result,
+html[data-theme="dark"] .rail-dark,
+html[data-theme="dark"] .tips-section { background: #071421; }
+html[data-theme="dark"] .rail-light { background: #3a2b1e; color: #f8eddc; border: 1px solid #6b4e2a; }
+html[data-theme="dark"] .rail-light .rail-label { color: #f6ce77; border-color: #f6ce77; }
+html[data-theme="dark"] .rail-light p { color: #f1dfbf; }
+html[data-theme="dark"] .rail-light p strong { color: #ffd98d; }
+html[data-theme="dark"] .rail-light .rail-signature { color: #f8eddc; }
+html[data-theme="dark"] .speed-chips button.is-selected { background: #102238; color: #f8fbfd; border: 1px solid #3b5870; box-shadow: 0 4px 12px rgba(0,0,0,.28); }
+html[data-theme="dark"] .smart-note strong { color: var(--ink-soft); }
+html[data-theme="dark"] .copy-wide { color: var(--ink); }
+
+@media (max-width: 1000px) {
+  .site-shell { padding: 0 28px; }
+  .hero { padding-left: 0; padding-right: 0; gap: 7%; }
+  .calculator-layout { grid-template-columns: 1fr; }
+  .calculator-rail { display: grid; grid-template-columns: 1fr 1fr; }
+  .rail-card { min-height: 270px; }
+  .tips-section { margin-left: -28px; margin-right: -28px; padding-left: 28px; padding-right: 28px; }
+}
+@media (max-width: 700px) {
+  .site-shell { padding: 0 17px; }
+  .topbar { height: 72px; }
+  .topnav { display: none; }
+  .privacy-pill { font-size: 10px; }
+  .theme-label { display: none; }
+  .theme-toggle { padding: 7px 9px; }
+  .hero { padding: 54px 0 68px; display: block; }
+  h1 { font-size: clamp(43px, 13vw, 66px); }
+  .hero-lede { font-size: 15px; }
+  .hero-actions { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .hero-aside { display: none; }
+  .calculator-main { padding: 26px 18px 28px; border-radius: 10px; }
+  .panel-heading h2 { font-size: 26px; }
+  .tabs { gap: 22px; margin-bottom: 27px; }
+  .tab { font-size: 12px; }
+  .duration-inputs { gap: 2px; }
+  .duration-inputs input { height: 55px; font-size: 21px; }
+  .duration-presets { gap: 5px; }
+  .duration-presets button { padding: 6px 8px; font-size: 10px; }
+  .speed-picker { align-items: flex-start; flex-direction: column; gap: 13px; }
+  .speed-chips { gap: 5px; }
+  .speed-chips button { min-width: 49px; padding: 7px 5px; font-size: 11px; }
+  .advanced-grid { grid-template-columns: 1fr; }
+  .summary-hint { max-width: 145px; text-align: left; line-height: 1.5; }
+  .results-card { padding: 20px 17px 16px; }
+  .primary-result strong { font-size: 31px; }
+  .result-context { display: block; margin: 8px 0 0; }
+  .metrics-grid { gap: 4px; }
+  .metric { padding: 0 8px; }
+  .metric strong { font-size: 14px; }
+  .metric span { font-size: 9px; }
+  .result-footer { gap: 7px; }
+  .result-footer > span { max-width: 120px; }
+  .calculator-rail { display: none; }
+  .guide-section { padding: 62px 0 78px; display: block; }
+  .guide-heading h2 { font-size: 40px; }
+  .guide-heading p { max-width: 100%; }
+  .steps { grid-template-columns: 1fr; gap: 27px; margin-top: 38px; }
+  .step h3 { margin-top: 22px; }
+  .tips-section { margin-left: -17px; margin-right: -17px; padding: 55px 17px 60px; display: block; }
+  .tips-copy h2 { font-size: 37px; }
+  .speed-guide { margin-top: 36px; }
+  .speed-guide > div { padding: 16px 6px; }
+  .speed-guide b { font-size: 14px; }
+  .speed-guide span { font-size: 9px; }
+  .footer { flex-wrap: wrap; padding: 26px 0; justify-content: center; }
+  .footer .brand { width: 100%; justify-content: center; }
+  .reverse-fields { grid-template-columns: 1fr; gap: 11px; }
+  .field-arrow { transform: rotate(-90deg); }
+  .reverse-result { align-items: flex-start; flex-direction: column; gap: 13px; }
+  .reverse-result p { max-width: 100%; }
+  .safe-speed { border-right: 0; border-top: 1px solid rgba(255,255,255,.14); padding: 13px 0 0; width: 100%; }
+  .playlist-head { display: block; }
+  .text-button { margin-top: 12px; }
+  .playlist-results { gap: 12px; }
+  .playlist-results > div { padding: 0 8px; }
+  .playlist-results strong { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+
+</style>
+<script>
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+const arabicDigits = (value = '') => value.replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/٫/g, '.');
+
+function parseDuration(value) {
+  const clean = arabicDigits(String(value || '').trim().toLowerCase());
+  if (!clean) return 0;
+  if (/^\d+(?::\d{1,2}){1,2}$/.test(clean)) {
+    const parts = clean.split(':').map(Number);
+    if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+    return parts[0] * 60 + parts[1];
+  }
+  let total = 0;
+  const hour = clean.match(/(\d+(?:\.\d+)?)\s*(?:س|ساعة|ساعات|h)/);
+  const minute = clean.match(/(\d+(?:\.\d+)?)\s*(?:د|دقيقة|دقائق|min|m)/);
+  const second = clean.match(/(\d+(?:\.\d+)?)\s*(?:ث|ثانية|ثواني|sec|s)/);
+  if (hour) total += Number(hour[1]) * 3600;
+  if (minute) total += Number(minute[1]) * 60;
+  if (second) total += Number(second[1]);
+  return total || (Number(clean) * 60 || 0);
+}
+
+function formatDuration(total, short = false) {
+  const safe = Math.max(0, Math.round(total));
+  const hours = Math.floor(safe / 3600);
+  const minutes = Math.floor((safe % 3600) / 60);
+  const seconds = safe % 60;
+  if (short && hours === 0 && seconds === 0) return `${minutes} د`;
+  if (hours === 0 && minutes === 0) return `${seconds} ث`;
+  const pieces = [];
+  if (hours) pieces.push(`${hours} س`);
+  if (minutes || hours) pieces.push(`${String(minutes).padStart(2, '0')} د`);
+  if (!short || seconds) pieces.push(`${String(seconds).padStart(2, '0')} ث`);
+  return pieces.join(' ');
+}
+
+
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+let savedTheme = null;
+try { savedTheme = window.localStorage.getItem('sor3a-theme'); } catch { /* file:// may block storage */ }
+const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+document.documentElement.dataset.theme = savedTheme || (prefersDark ? 'dark' : 'light');
+
+function updateThemeButton() {
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  $('#themeIcon').textContent = isDark ? '☀' : '☾';
+  $('#themeToggle').setAttribute('aria-label', isDark ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن');
+  $('#themeToggle').setAttribute('title', isDark ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن');
+  $('.theme-label').textContent = isDark ? 'الوضع الفاتح' : 'الوضع الداكن';
+}
+
+$('#themeToggle').addEventListener('click', () => {
+  const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = nextTheme;
+  try { window.localStorage.setItem('sor3a-theme', nextTheme); } catch { /* keep the current session theme */ }
+  updateThemeButton();
+});
+updateThemeButton();
+
+function durationFromInputs() {
+  const hours = Number($('#hours').value) || 0;
+  const minutes = Number($('#minutes').value) || 0;
+  const seconds = Number($('#seconds').value) || 0;
+  return Math.max(0, hours * 3600 + minutes * 60 + seconds);
+}
+
+function setDuration(total) {
+  const safe = Math.max(0, Math.round(total));
+  $('#hours').value = Math.floor(safe / 3600);
+  $('#minutes').value = Math.floor((safe % 3600) / 60);
+  $('#seconds').value = safe % 60;
+}
+
+function formatClock(date) {
+  return new Intl.DateTimeFormat('ar', { hour: 'numeric', minute: '2-digit' }).format(date);
+}
+
+function currentSpeed() {
+  const custom = Number($('#customSpeed').value);
+  return clamp(Number.isFinite(custom) && custom > 0 ? custom : 1.5, .25, 4);
+}
+
+function getWatchedSeconds() {
+  return Math.min(durationFromInputs(), parseDuration($('#watched').value));
+}
+
+function setSpeed(value, input = true) {
+  const speed = clamp(Number(value) || 1.5, .25, 4);
+  $('#customSpeed').value = speed.toFixed(2).replace(/0$/, '').replace(/\.00$/, '');
+  $$('.speed-chips button').forEach((button) => button.classList.toggle('is-selected', Math.abs(Number(button.dataset.speed) - speed) < .001));
+  if (input) updateWatch();
+}
+
+function updateWatch() {
+  const original = durationFromInputs();
+  const watched = getWatchedSeconds();
+  const remaining = Math.max(0, original - watched);
+  const speed = currentSpeed();
+  const result = remaining / speed;
+  const saved = Math.max(0, remaining - result);
+  const percent = remaining ? (saved / remaining) * 100 : 0;
+  $('#watchResult').textContent = formatDuration(result);
+  $('#savedResult').textContent = formatDuration(saved);
+  $('#percentResult').textContent = `${percent.toFixed(1)}%`;
+  $('#endContext').textContent = `من أصل ${formatDuration(remaining)}`;
+  $('#progressFill').style.width = `${remaining ? (result / remaining) * 100 : 0}%`;
+  $('#resultContext').textContent = watched ? `المتبقي من ${formatDuration(original)}` : `بدلاً من ${formatDuration(original)}`;
+  const start = $('#startTime').value;
+  if (start && result > 0) {
+    const [hours, minutes] = start.split(':').map(Number);
+    const date = new Date();
+    date.setHours(hours, minutes, 0, 0);
+    date.setMinutes(date.getMinutes() + Math.round(result / 60));
+    $('#endResult').textContent = formatClock(date);
+  } else if (result > 0) {
+    const date = new Date(Date.now() + result * 1000);
+    $('#endResult').textContent = formatClock(date);
+  } else {
+    $('#endResult').textContent = '--:--';
+  }
+}
+
+function updateReverse() {
+  const original = parseDuration($('#reverseOriginal').value);
+  const available = parseDuration($('#reverseAvailable').value);
+  const speed = available > 0 ? original / available : 0;
+  const safe = speed ? Math.round(speed * 20) / 20 : 0;
+  $('#reverseSpeed').textContent = speed ? `${speed.toFixed(2)}x` : '—';
+  $('#safeSpeed').textContent = safe ? `${safe.toFixed(2)}x` : '—';
+  $('#reverseMessage').textContent = !original || !available ? 'أدخل القيمتين لنحسب السرعة الدقيقة المناسبة لك.' : speed <= 1 ? 'لديك وقت أكثر من كافٍ — يمكنك المشاهدة بسرعة عادية وتدوين الملاحظات.' : `تنهي الفيديو في الوقت تماماً، بسرعة عملية قدرها ${speed.toFixed(2)}x.`;
+}
+
+function parsePlaylist() {
+  return $('#playlistInput').value.split('\n').map(parseDuration).filter((seconds) => seconds > 0);
+}
+
+function updatePlaylist() {
+  const list = parsePlaylist();
+  const original = list.reduce((sum, value) => sum + value, 0);
+  const speed = clamp(Number($('#playlistSpeed').value) || 1.5, .25, 4);
+  const calculated = original / speed;
+  $('#playlistOriginal').textContent = formatDuration(original, true);
+  $('#playlistCalculated').textContent = formatDuration(calculated, true);
+  $('#playlistSaved').textContent = formatDuration(original - calculated, true);
+  $('#playlistCount').textContent = `${list.length} ${list.length === 1 ? 'مقطع' : 'مقاطع'}`;
+}
+
+function showCopied(button) {
+  const old = button.innerHTML;
+  button.innerHTML = 'تم النسخ ✓';
+  button.style.color = 'var(--mint)';
+  window.setTimeout(() => { button.innerHTML = old; button.style.color = ''; }, 1800);
+}
+
+async function copyText(text, button) {
+  try { await navigator.clipboard.writeText(text); showCopied(button); } catch { showCopied(button); }
+}
+
+function watchSummary() {
+  const original = durationFromInputs();
+  const watched = getWatchedSeconds();
+  const speed = currentSpeed();
+  const remaining = original - watched;
+  return `خطة المشاهدة — سُرعة\nالمدة الأصلية: ${formatDuration(original)}\nالجزء المتبقي: ${formatDuration(remaining)}\nالسرعة: ${speed.toFixed(2)}x\nالمدة الفعلية: ${formatDuration(remaining / speed)}\nالوقت الموفّر: ${formatDuration(remaining - remaining / speed)}`;
+}
+
+$$('[data-duration]').forEach((button) => button.addEventListener('click', () => { setDuration(Number(button.dataset.duration)); updateWatch(); }));
+$$('[data-speed]').forEach((button) => button.addEventListener('click', () => setSpeed(button.dataset.speed)));
+['#hours', '#minutes', '#seconds', '#watched', '#startTime'].forEach((selector) => $(selector).addEventListener('input', updateWatch));
+$('#customSpeed').addEventListener('input', () => setSpeed($('#customSpeed').value));
+['#reverseOriginal', '#reverseAvailable'].forEach((selector) => $(selector).addEventListener('input', updateReverse));
+$('#playlistInput').addEventListener('input', updatePlaylist);
+$('#playlistSpeed').addEventListener('input', updatePlaylist);
+
+$$('.tab').forEach((tab) => tab.addEventListener('click', () => {
+  const target = tab.dataset.tab;
+  $$('.tab').forEach((item) => { item.classList.toggle('is-active', item === tab); item.setAttribute('aria-selected', item === tab ? 'true' : 'false'); });
+  $$('.tab-panel').forEach((panel) => { const active = panel.id === `${target}Tab`; panel.classList.toggle('is-active', active); panel.hidden = !active; });
+}));
+
+$('#copyWatch').addEventListener('click', (event) => copyText(watchSummary(), event.currentTarget));
+$('#copyReverse').addEventListener('click', (event) => copyText(`خطة السرعة — سُرعة\nالمدة الأصلية: ${$('#reverseOriginal').value}\nالوقت المتاح: ${$('#reverseAvailable').value}\nالسرعة المطلوبة: ${$('#reverseSpeed').textContent}\nالأقرب الآمن: ${$('#safeSpeed').textContent}`, event.currentTarget));
+$('#copyPlaylist').addEventListener('click', (event) => copyText(`ملخص القائمة — سُرعة\n${$('#playlistCount').textContent}\nالمجموع الأصلي: ${$('#playlistOriginal').textContent}\nبالسرعة المختارة: ${$('#playlistCalculated').textContent}\nالوقت الموفّر: ${$('#playlistSaved').textContent}`, event.currentTarget));
+$('#loadSample').addEventListener('click', () => { $('#playlistInput').value = '42:18\n1:05:30\n45د\n28:12\n52:40'; updatePlaylist(); });
+$('#resetBtn').addEventListener('click', () => { setDuration(5400); $('#watched').value = '00:00:00'; $('#startTime').value = ''; setSpeed(1.5); updateWatch(); });
+
+updateWatch();
+updateReverse();
+updatePlaylist();
+</script>
+  </body>
+</html>
